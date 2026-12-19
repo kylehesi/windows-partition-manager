@@ -76,7 +76,10 @@ write-through to `%LOCALAPPDATA%\WindowsPartitionManager\test-trace.log`; read i
 
 `powershell -ExecutionPolicy Bypass -File build\package.ps1` builds `artifacts\` (MSI, portable
 zip, SHA256SUMS, Defender scan) and copies the installer to the repository root as
-`WindowsPartitionManager-Setup.msi` (the user wants it there, tracked in git). WiX 5.0.2 is a
+`WindowsPartitionManager-Setup.msi` (the user wants it there, tracked in git). It refuses to run
+without a signing certificate (`WPM_SIGN_THUMBPRINT`) unless `-AllowUnsigned` is passed, which is
+needed until SignPath signing exists, and refuses an SDK whose bundled runtime is older than
+10.0.15 (update the user-local SDK first). WiX 5.0.2 is a
 global dotnet tool (`%USERPROFILE%\.dotnet\tools`), with `WixToolset.UI.wixext/5.0.2` and
 `WixToolset.Util.wixext/5.0.2`. The icon is drawn by `assets/make-icon.ps1` (a disk snapped in
 two like a cookie, with crumbs) and the README banner by `assets/make-banner.ps1`, both from the
